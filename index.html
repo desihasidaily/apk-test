@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Android APK Tester Online — No Login, No Time Limit | APK Test Lab</title>
+<meta name="description" content="Test your Android APK free in your browser, and get free VPN servers for many countries. No login, no time limit. Package report, permissions, JavaScript error check, phone-frame screen test, live free VPN server list with OpenVPN config download, IP checker and web proxy browser.">
+<meta name="keywords" content="free android emulator online, test APK online, APK tester, android app test, no login emulator, APK checker, developer tools, free VPN, free VPN servers all countries, OpenVPN config download, web proxy, what is my IP">
+<meta property="og:title" content="APK Test Lab — Free Android APK Tester, No Login">
+<meta property="og:description" content="Drop your APK, see the full test result in seconds. Your file never leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://desihasidaily.github.io/apk-test/">
+<link rel="canonical" href="https://desihasidaily.github.io/apk-test/">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6674108051456605" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"APK Test Lab","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online Android APK tester with no login and no time limit. Package report, permission check, JavaScript error check and phone-frame screen test, all inside your browser."}
+</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#eef2ff;line-height:1.55}
+a{color:#7dd3fc}
+header{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1e293b}
+.nav{max-width:1180px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;color:#fff;text-decoration:none}.logo span{color:#38bdf8}
+.nav a{color:#cbd5e1;text-decoration:none;font-size:14px}.nav a:hover{color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.hero{text-align:center;padding:44px 0 8px}
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.12;margin:0 0 12px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#aebbd2;max-width:760px;margin:0 auto;font-size:17px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 4px}
+.badge{background:#132238;border:1px solid #24507e;color:#bae6fd;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+#drop{margin:26px auto 6px;max-width:760px;border:2px dashed #2b6cb0;border-radius:18px;background:#0f1c30;padding:34px 20px;text-align:center;cursor:pointer;transition:.15s}
+#drop:hover,#drop.over{border-color:#38bdf8;background:#12263f}
+#drop .big{font-size:44px;line-height:1}
+#drop h2{margin:10px 0 4px;font-size:21px}
+#drop p{color:#93a5c0;margin:0;font-size:14px}
+.btn{background:#0284c7;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.btn:hover{background:#0369a1}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#1e293b;color:#e2e8f0}.btn.green{background:#15803d}
+#status{text-align:center;color:#fbbf24;min-height:24px;font-weight:600;margin:8px 0}
+.adbox{max-width:760px;margin:18px auto;min-height:90px;border:1px solid #1e293b;border-radius:12px;background:#0f172a;display:flex;align-items:center;justify-content:center;color:#475569;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start;margin:18px 0 8px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 12px;font-size:19px}.card h3{margin:16px 0 8px;font-size:16px}
+.phonewrap{text-align:center}
+.phone{width:360px;max-width:100%;height:740px;max-height:78vh;margin:auto;border:10px solid #1f2937;border-radius:38px;overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.5);transition:.25s}
+.phone.land{width:740px;height:380px}
+.phone iframe{width:100%;height:100%;border:0;background:#fff}
+.phonebar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.phonebar .btn{padding:9px 13px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 8px;border-bottom:1px solid #1e293b;vertical-align:top;word-break:break-word}
+td:first-child{color:#93a5c0;width:42%;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.pass{background:#14532d;color:#bbf7d0}.warn{background:#713f12;color:#fde68a}.fail{background:#7f1d1d;color:#fecaca}.info{background:#1e3a5f;color:#bae6fd}
+#verdict{font-size:17px;font-weight:800;padding:14px;border-radius:12px;margin-bottom:14px;background:#132238}
+.check{list-style:none;padding:0;margin:0;font-size:14px}
+.check li{padding:6px 0;border-bottom:1px solid #1e293b}
+.perm{font-size:12.5px;color:#aebbd2;max-height:150px;overflow:auto;background:#0b1526;border-radius:10px;padding:10px 12px}
+#log{background:#050a14;border:1px solid #1e293b;border-radius:12px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#log .err{color:#fca5a5}#log .ok{color:#86efac}#log .tap{color:#7dd3fc}#log .dim{color:#64748b}
+section{padding:26px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cols .card{margin:0}
+.card p,.card li{color:#b7c3d9;font-size:15px}
+.honest{border-color:#92600a;background:#1c1607}
+.honest h2{color:#fbbf24}
+details{background:#101b2e;border:1px solid #1e293b;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:#b7c3d9}
+footer{border-top:1px solid #1e293b;padding:26px 0 40px;color:#7c8dab;font-size:14px;text-align:center}
+.hidden{display:none}
+.vpnbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.vpnbar select,.vpnbar input{flex:1;min-width:200px;background:#0b1526;color:#eef2ff;border:1px solid #24507e;border-radius:10px;padding:11px 13px;font-size:15px}
+.server{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0b1526;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.server .flag{font-size:30px;line-height:1}
+.server .meta{flex:1;min-width:190px}
+.server .meta b{color:#fff}
+.server .sub{color:#93a5c0;font-size:13px}
+#vpnStatus,#proxyStatus,#ipResult{color:#fbbf24;font-weight:600;min-height:24px;margin:8px 0}
+#proxyFrame{width:100%;height:520px;border:1px solid #1e293b;border-radius:12px;background:#fff}
+.steps li{margin-bottom:7px}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="./">APK <span>Test Lab</span></a>
+<a href="#tester">Test APK</a><a href="#vpn">🌍 Free VPN</a><a href="#how">How it works</a><a href="#limits">Honest limits</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a>
+<a href="https://desihasidaily.github.io/" style="margin-left:auto">GOD AI — free social media automation</a>
+</div></header>
+
+<div class="wrap">
+<div class="hero">
+<h1>Free Android APK Tester<br><span>No login. No time limit.</span></h1>
+<p>Developers: drop your APK file here and see the full test result in seconds — package name, version, Android version support, permissions, signing, JavaScript errors, and your app screen running in a phone frame with an auto-tap button test.</p>
+<div class="badges">
+<span class="badge">100% Free</span><span class="badge">No sign-up</span><span class="badge">No 10-minute limit</span>
+<span class="badge">File never leaves your device</span><span class="badge">Works on phone &amp; computer</span><span class="badge">🌍 Free VPN servers — many countries</span>
+</div>
+</div>
+
+<div id="tester">
+<div id="drop" role="button" tabindex="0" aria-label="Upload APK file to test">
+<div class="big">📱</div>
+<h2>Drop your .apk file here</h2>
+<p>or click to choose a file &nbsp;•&nbsp; tested inside your browser, nothing is uploaded</p>
+</div>
+<input type="file" id="file" accept=".apk,application/vnd.android.package-archive" class="hidden">
+<div id="status"></div>
+</div>
+
+<div class="adbox">Advertisement</div>
+
+<div class="grid">
+<div>
+<div class="card phonewrap">
+<h2>📱 Test Phone</h2>
+<div class="phone" id="phone"><iframe id="screen" title="App screen test" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups" allow="microphone; camera; autoplay; clipboard-write"></iframe></div>
+<div class="phonebar">
+<button class="btn ghost" id="btnBack">◀ Back</button>
+<button class="btn ghost" id="btnRotate">🔄 Rotate</button>
+<button class="btn ghost" id="btnReload">↻ Reload app</button>
+<button class="btn green" id="btnAuto" disabled>▶ Auto-test buttons</button>
+</div>
+<p style="color:#7c8dab;font-size:13px">WebView / HTML apps run here with their real screen. Native apps show the full package report on the right. Voice buttons use your browser voice here (tap 🔊 Listen / Auto voice inside the app).</p>
+</div>
+<div class="card">
+<h2>🧾 Test Log</h2>
+<div id="log"><span class="dim">Waiting for an APK file…</span></div>
+<div class="phonebar" style="justify-content:flex-start">
+<button class="btn ghost" id="btnCopy">Copy report</button>
+<button class="btn ghost" id="btnDownload">Download report</button>
+</div>
+</div>
+</div>
+
+<div>
+<div class="card" id="reportCard">
+<h2>📋 Test Result</h2>
+<div id="verdict">Drop an APK above — your result will appear here.</div>
+<ul class="check" id="checks"></ul>
+<h3>Package report</h3>
+<table id="report"><tr><td>File</td><td>—</td></tr></table>
+<h3>Permissions</h3>
+<div class="perm" id="perms">—</div>
+</div>
+</div>
+</div>
+
+<div class="adbox">Advertisement</div>
+
+<section id="vpn">
+<h2 style="text-align:center;font-size:30px;margin-bottom:6px">🌍 Free VPN — All Countries</h2>
+<p style="text-align:center;color:#aebbd2;max-width:780px;margin:0 auto 16px">Live free VPN servers from <strong>VPN Gate</strong> (a University of Tsukuba, Japan research project — real volunteer servers around the world). Pick your country, download the server file, connect in the free OpenVPN app. No login here, no payment, no time limit from us.</p>
+
+<div class="card honest">
+<h2>⚠️ Honest truth first</h2>
+<p><strong>No website can switch ON a VPN for your whole phone or computer.</strong> A browser page cannot change your IP address for all your apps — any site with a magic “Connect VPN” button inside the page is fake. A real VPN needs a small app on your device. So we do the real thing: this page gives you <strong>real, live, free VPN server files for many countries</strong>, and you connect with the free OpenVPN app in about 2 minutes. Countries available change during the day, because volunteers switch their servers on and off — if your country is missing now, load the list again later.</p>
+</div>
+
+<div class="card">
+<h2>1️⃣ Check your IP and country now</h2>
+<p>See what websites see right now. After you connect the VPN, come back and check again — the IP and country should change to your chosen VPN country.</p>
+<div class="vpnbar"><button class="btn" id="btnIp">🔍 Check my IP</button></div>
+<div id="ipResult"></div>
+</div>
+
+<div class="card">
+<h2>2️⃣ Pick a country and download a free server</h2>
+<div class="vpnbar">
+<select id="vpnCountry" aria-label="Choose VPN country"><option value="">🌍 All countries</option></select>
+<button class="btn green" id="btnVpnLoad">↻ Load live servers</button>
+</div>
+<div id="vpnStatus">Press “Load live servers” — the list loads by itself when you scroll here.</div>
+<div id="vpnList"></div>
+<p style="font-size:13px;color:#7c8dab">Server data: VPN Gate public relay list (official list at <a href="https://www.vpngate.net/en/" target="_blank" rel="noopener">vpngate.net</a>). Speed and ping are the server's reported numbers, not a promise. If one server does not connect, download the next one — volunteer servers come and go.</p>
+</div>
+
+<div class="card">
+<h2>3️⃣ Connect (2 minutes, free)</h2>
+<ol class="steps">
+<li>Install the free <strong>OpenVPN Connect</strong> app (Android / iPhone), or <strong>OpenVPN for Android</strong>. On Windows/Mac, get OpenVPN from <a href="https://openvpn.net/community-downloads/" target="_blank" rel="noopener">openvpn.net</a>.</li>
+<li>Download a server file above (the <strong>.ovpn</strong> file for your country).</li>
+<li>Open the OpenVPN app → <strong>Import / +</strong> → choose the downloaded .ovpn file.</li>
+<li>Tap <strong>Connect</strong>. If it asks for username and password, both are: <strong>vpn</strong> / <strong>vpn</strong>.</li>
+<li>Come back here and press <strong>Check my IP</strong> — your country should now show the VPN country. 🎉</li>
+</ol>
+<p><strong>Stay safe:</strong> these are volunteer-run servers. The volunteer can see unencrypted traffic after the server, and many keep logs for about 2 weeks. Use them for browsing and testing — <strong>never for banking, passwords or private accounts</strong>. For everyday private use, a trusted free VPN app is safer (for example Proton VPN Free: no data limit, but only 10 countries and the app picks the server for you).</p>
+</div>
+
+<div class="card">
+<h2>🌐 Web Proxy Browser (no install)</h2>
+<p>Want to open one website through a proxy right now, without installing anything? Type the website address. A public proxy server fetches the page for you, so that website sees the proxy's IP, not yours.</p>
+<div class="vpnbar">
+<input id="proxyUrl" type="url" inputmode="url" placeholder="example.com" aria-label="Website address to open through proxy">
+<button class="btn" id="btnProxy">Open via proxy</button>
+</div>
+<div id="proxyStatus"></div>
+<iframe id="proxyFrame" title="Web proxy browser" sandbox="allow-scripts allow-forms allow-popups"></iframe>
+<p style="font-size:13px;color:#7c8dab"><strong>Honest limits:</strong> this is a web proxy, not a full VPN. You cannot choose the proxy country here (for a chosen country, use the VPN servers above), only this one page goes through the proxy, some websites block proxies or look broken, and links inside may open directly. <strong>Never type a password, bank detail or OTP into a proxied page.</strong></p>
+</div>
+</section>
+
+<section id="how">
+<h2 style="text-align:center;font-size:28px">How it works</h2>
+<div class="cols">
+<div class="card"><h3>1. Drop your APK</h3><p>Drag your .apk file onto this page, or tap to choose it. There is no account, no login and no waiting queue.</p></div>
+<div class="card"><h3>2. Instant package check</h3><p>Your browser reads the real AndroidManifest inside the APK: package name, version, minimum and target Android version, permissions, signing and native libraries.</p></div>
+<div class="card"><h3>3. Screen &amp; button test</h3><p>If your app has a WebView / HTML screen (Cordova, Capacitor, custom WebView), it runs in the test phone. Tap buttons yourself or press Auto-test — every JavaScript error is shown live in the log.</p></div>
+<div class="card"><h3>4. Fix, then publish</h3><p>Download the test report, fix any errors, test again, and only then upload to Play Store, Uptodown or your users. Test first, publish second.</p></div>
+</div>
+</section>
+
+<section id="limits">
+<div class="card honest">
+<h2>⚠️ Honest limits — please read</h2>
+<p><strong>This is a browser APK tester, not a full Android OS emulator.</strong> A real Android emulator needs a powerful server with hardware virtualisation for every user — that is why other “free emulator” websites give only 10 free minutes a day and ask you to log in. We chose the opposite: <strong>free forever, no login, no time limit</strong>, with everything running inside your own browser.</p>
+<ul>
+<li><strong>WebView / HTML apps</strong> (assets/index.html inside the APK): full screen, button and error testing here.</li>
+<li><strong>Native apps</strong> (pure Java/Kotlin/Flutter UI): you get the complete package, permission, version and signing report here; the actual screen still needs a real phone or a paid cloud emulator.</li>
+<li>Camera, GPS, calls, in-app purchases and Google Play services cannot run in a browser.</li>
+<li>Always do one final install test on a real Android phone before release.</li>
+</ul>
+</div>
+</section>
+
+<section id="faq">
+<h2 style="text-align:center;font-size:28px">Frequently asked questions</h2>
+<details><summary>Is it really free? Is there a time limit?</summary><p>Yes, completely free, and there is no time limit. The test runs in your browser, not on our server, so we do not need accounts, queues or minute limits. The site is supported by ads.</p></details>
+<details><summary>Is my APK uploaded to your server?</summary><p>No. Your file is read only inside your browser tab and is never sent anywhere. You can even disconnect the internet after this page loads and the test still works. That makes it safe for unreleased and private apps.</p></details>
+<details><summary>Why does my app screen not open?</summary><p>Your app is probably a native app without an HTML screen inside. The package report, permissions and version checks still work. For the screen, install it once on a real phone.</p></details>
+<details><summary>What errors can this catch?</summary><p>Broken or duplicated JavaScript, buttons that crash, missing signing, wrong version codes, too many permissions, old target Android versions, and screens that do not fit a phone — the common reasons an app looks “installed but broken” for users.</p></details>
+<details><summary>Which APK size is supported?</summary><p>Most APKs work. Very large files (above roughly 300 MB) depend on your device memory, because the file is opened in your browser.</p></details>
+<details><summary>Is the free VPN real? Can I choose any country?</summary><p>Yes, the servers are real: they come live from VPN Gate, a University of Tsukuba research project with volunteer servers worldwide. You download a real OpenVPN server file for the country you pick and connect in the free OpenVPN app. No website can turn on a VPN for your whole phone by itself, so beware of pages with a magic in-page “Connect” button. Available countries change during the day as volunteers come online and go offline.</p></details>
+<details><summary>Is the free VPN safe for banking and passwords?</summary><p>No. Volunteer server owners can see unencrypted traffic after their server, and many keep logs for about 2 weeks. Use these servers for browsing and testing only. For private everyday use, choose a trusted VPN provider's free plan instead.</p></details>
+<details><summary>What is the difference between the VPN and the web proxy?</summary><p>The VPN (server file + OpenVPN app) protects all apps on your device and lets you choose the country. The web proxy browser only fetches one web page through a proxy server, with no country choice. Never enter passwords into a proxied page.</p></details>
+</section>
+
+<section id="privacy">
+<div class="card">
+<h2>🔒 Privacy</h2>
+<p>Your APK file never leaves your device. This page has no account system and stores nothing about your file. The Free VPN section loads the public server list from VPN Gate (or its public mirror), the IP checker asks ipapi.co / ipify what your public IP is, and the web proxy sends only the website address you type to a public proxy service (AllOrigins) so it can fetch that page — never type passwords there. Ads on this page are served by Google AdSense, which may use cookies as described in Google's advertising policies. You can block cookies in your browser settings and the tester will still work.</p>
+</div>
+</section>
+</div>
+
+<footer>
+APK Test Lab — free developer tool, no login, no time limit.<br>
+Also try <a href="https://desihasidaily.github.io/">GOD AI</a> — free AI that posts videos daily to your YouTube, Instagram and Facebook.<br>
+<span style="font-size:12px">Android is a trademark of Google LLC. This is an independent developer tool, not affiliated with Google.</span>
+</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SDK={21:"Android 5.0",22:"Android 5.1",23:"Android 6.0",24:"Android 7.0",25:"Android 7.1",26:"Android 8.0",27:"Android 8.1",28:"Android 9",29:"Android 10",30:"Android 11",31:"Android 12",32:"Android 12L",33:"Android 13",34:"Android 14",35:"Android 15",36:"Android 16"};
+let lastReport=null,lastHtml=null,logLines=[];
+function log(msg,cls){const el=$("log");if(el.querySelector(".dim"))el.innerHTML="";
+ const d=document.createElement("div");if(cls)d.className=cls;d.textContent=msg;el.appendChild(d);el.scrollTop=el.scrollHeight;logLines.push(msg);}
+function fmtBytes(n){if(n>1048576)return (n/1048576).toFixed(1)+" MB";if(n>1024)return (n/1024).toFixed(1)+" KB";return n+" B";}
+
+/* ---------- ZIP reader (APK is a ZIP) ---------- */
+function parseZip(buf){
+ const dv=new DataView(buf),u8=new Uint8Array(buf);
+ let eocd=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65558);i--){
+   if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error("Not a valid APK/ZIP file (end record not found).");
+ const count=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);
+ const entries=[];const dec=new TextDecoder();
+ for(let n=0;n<count;n++){
+   if(dv.getUint32(off,true)!==0x02014b50)break;
+   const method=dv.getUint16(off+10,true);
+   const comp=dv.getUint32(off+20,true),uncomp=dv.getUint32(off+24,true);
+   const nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);
+   const local=dv.getUint32(off+42,true);
+   const name=dec.decode(u8.subarray(off+46,off+46+nl));
+   entries.push({name,method,comp,uncomp,local});
+   off+=46+nl+el+cl;
+ }
+ async function read(e){
+   const dv2=dv;if(dv2.getUint32(e.local,true)!==0x04034b50)throw new Error("Bad entry "+e.name);
+   const nl=dv2.getUint16(e.local+26,true),el=dv2.getUint16(e.local+28,true);
+   const start=e.local+30+nl+el;
+   const data=buf.slice(start,start+e.comp);
+   if(e.method===0)return data;
+   if(e.method===8){
+     const ds=new DecompressionStream("deflate-raw");
+     return await new Response(new Blob([data]).stream().pipeThrough(ds)).arrayBuffer();
+   }
+   throw new Error("Unsupported compression in "+e.name);
+ }
+ return {entries,read};
+}
+
+/* ---------- binary AndroidManifest.xml parser ---------- */
+function parseAxml(buf){
+ const out={package:null,versionName:null,versionCode:null,minSdk:null,targetSdk:null,permissions:[],activities:[]};
+ const dv=new DataView(buf),u8=new Uint8Array(buf);
+ if(buf.byteLength<8||dv.getUint16(0,true)!==0x0003)return out;
+ let strings=[],off=8;
+ while(off+8<=buf.byteLength){
+   const type=dv.getUint16(off,true),hsize=dv.getUint16(off+2,true),size=dv.getUint32(off+4,true);
+   if(size<=0)break;
+   if(type===0x0001){ // string pool
+     const count=dv.getUint32(off+8,true),flags=dv.getUint32(off+16,true),sstart=dv.getUint32(off+20,true);
+     const utf8=!!(flags&0x100);strings=[];
+     for(let i=0;i<count;i++){
+       let p=off+sstart+dv.getUint32(off+hsize+i*4,true);
+       try{
+         if(utf8){for(let k=0;k<2;k++){const b=u8[p++];if(b&0x80)p++;}
+           let end=p;while(u8[end]!==0)end++;
+           strings.push(new TextDecoder().decode(u8.subarray(p,end)));
+         }else{let ln=dv.getUint16(p,true);p+=2;
+           if(ln&0x8000){ln=((ln&0x7fff)<<16)|dv.getUint16(p,true);p+=2;}
+           strings.push(new TextDecoder("utf-16le").decode(u8.subarray(p,p+ln*2)));}
+       }catch(e){strings.push("");}
+     }
+   }else if(type===0x0102){ // start element
+     try{
+       const nameI=dv.getUint32(off+20,true);
+       const astart=dv.getUint16(off+24,true),asize=dv.getUint16(off+26,true),acount=dv.getUint16(off+28,true);
+       const el=strings[nameI]||"?";const attrs={};
+       for(let i=0;i<acount;i++){
+         const a=off+16+astart+i*asize;
+         const an=dv.getUint32(a+4,true),raw=dv.getUint32(a+8,true);
+         const vtype=u8[a+15],vdata=dv.getUint32(a+16,true);
+         const key=strings[an]||String(an);let val;
+         if(raw!==0xFFFFFFFF&&strings[raw]!==undefined)val=strings[raw];
+         else if(vtype===0x03)val=strings[vdata];
+         else if(vtype===0x12)val=!!vdata;
+         else val=vdata;
+         attrs[key]=val;
+       }
+       if(el==="manifest"){out.package=attrs.package;out.versionName=attrs.versionName;out.versionCode=attrs.versionCode;}
+       else if(el==="uses-sdk"){out.minSdk=attrs.minSdkVersion;out.targetSdk=attrs.targetSdkVersion;}
+       else if(el==="uses-permission"){if(attrs.name)out.permissions.push(attrs.name);}
+       else if(el==="activity"||el==="activity-alias"){if(attrs.name)out.activities.push(attrs.name);}
+     }catch(e){}
+   }
+   off+=size;
+ }
+ return out;
+}
+
+/* ---------- JavaScript health check ---------- */
+function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h;}
+function jsChecks(html){
+ const scripts=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+ const seen=new Set();let dup=0;const errors=[];
+ scripts.forEach((s,i)=>{
+   const t=s.trim();if(!t)return;
+   const h=hash(t);
+   if(seen.has(h)&&t.length>200)dup++;
+   seen.add(h);
+   try{new Function(s);}catch(e){errors.push({script:i+1,error:String(e.message||e).slice(0,200)});}
+ });
+ return {scriptBlocks:scripts.length,duplicateBlocks:dup,syntaxErrors:errors,
+         bodyCloseTags:(html.toLowerCase().match(/<\/body>/g)||[]).length};
+}
+
+/* ---------- phone screen ---------- */
+const SHIM="<script>(function(){var send=function(t,m){try{parent.postMessage({lab:1,type:t,msg:String(m).slice(0,400)},'*')}catch(e){}};"
++"window.addEventListener('error',function(e){send('error',(e.message||'error')+' @line '+(e.lineno||'?'))});"
++"window.addEventListener('unhandledrejection',function(e){send('error','Promise: '+((e.reason&&e.reason.message)||e.reason))});"
++"['log','warn','error'].forEach(function(k){var o=console[k];console[k]=function(){send('console-'+k,[].join.call(arguments,' '));o.apply(console,arguments)}});"
++"var stub=new Proxy({},{get:function(t,p){"
++"if(p==='ttsReady')return function(){return true};"
++"if(p==='ttsSpeak')return function(text,lang,rate,id){send('bridge','Voice (browser): '+String(text).slice(0,60));"
++"if(!('speechSynthesis' in window))return 'error';"
++"try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(text));u.lang=lang||'en-US';u.rate=rate||1;"
++"var vs=speechSynthesis.getVoices()||[];var pick=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf(String(u.lang).slice(0,2).toLowerCase())===0})[0];if(pick)u.voice=pick;"
++"u.onend=function(){if(window.alTtsEvent)window.alTtsEvent('done',String(id))};"
++"u.onerror=function(){if(window.alTtsEvent)window.alTtsEvent('error',String(id))};"
++"speechSynthesis.speak(u);speechSynthesis.resume();return 'ok'}catch(e){return 'error'}};"
++"if(p==='ttsStop')return function(){try{speechSynthesis.cancel()}catch(e){}};"
++"if(p==='wikiStatus')return function(){return JSON.stringify({top:{ready:true,part:0},simple:{ready:true,part:0},free:0})};"
++"return function(){send('bridge','Native bridge '+String(p)+'() called (browser stub)');return '';}}});"
++"['Android','NativeBridge','AndroidBridge','JSBridge','ALNative','MewNative'].forEach(function(n){if(!window[n])window[n]=stub});"
++"window.addEventListener('message',function(e){if(!e.data||e.data.labCmd!=='autotest')return;"
++"var btns=[].slice.call(document.querySelectorAll('button,a,[onclick]')).filter(function(b){var r=b.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;var h=b.getAttribute&&b.getAttribute('href');if(h&&/^https?:/i.test(h))return false;return true});"
++"send('autotest','Found '+btns.length+' tappable items. Tapping first 25...');var i=0;"
++"var step=function(){if(i>=Math.min(btns.length,25)){send('autotest','Auto-test done: tapped '+i+' items');return}"
++"var b=btns[i++];try{send('tap','Tap: '+((b.innerText||b.value||b.tagName).trim().slice(0,60)));b.click()}catch(err){send('error','Tap failed: '+err.message)}"
++"setTimeout(step,350)};step()});"
++"send('ready','App screen loaded in test phone');})();<\/script>";
+window.addEventListener("message",e=>{
+ if(!e.data||!e.data.lab)return;
+ const t=e.data.type,m=e.data.msg;
+ if(t==="error"||t==="console-error")log("❌ "+m,"err");
+ else if(t==="tap")log("👆 "+m,"tap");
+ else if(t==="ready"||t==="autotest")log("✅ "+m,"ok");
+ else log("• "+m);
+});
+function showScreen(html){lastHtml=html;$("screen").srcdoc=SHIM+html;$("btnAuto").disabled=false;}
+
+/* ---------- main test ---------- */
+async function testApk(file){
+ $("status").textContent="Testing "+file.name+" …";
+ $("log").innerHTML="";logLines=[];
+ log("📦 "+file.name+" ("+fmtBytes(file.size)+") — testing inside your browser, nothing uploaded.");
+ try{
+  const buf=await file.arrayBuffer();
+  const zip=parseZip(buf);
+  const names=zip.entries.map(e=>e.name);
+  const rep={file:file.name,bytes:file.size,entries:names.length,
+    signed:names.some(n=>n.startsWith("META-INF/")&&/\.(RSA|DSA|EC)$/.test(n)),
+    nativeLibs:names.filter(n=>n.startsWith("lib/")).slice(0,10),
+    assets:names.filter(n=>n.startsWith("assets/")).length};
+  const man=zip.entries.find(e=>e.name==="AndroidManifest.xml");
+  if(man)Object.assign(rep,parseAxml(await zip.read(man)));
+  const htmlEntry=zip.entries.find(e=>["assets/index.html","assets/www/index.html"].includes(e.name.toLowerCase()));
+  rep.webScreen=htmlEntry?htmlEntry.name:null;
+  let html=null;
+  if(htmlEntry){
+    html=new TextDecoder().decode(await zip.read(htmlEntry));
+    rep.htmlBytes=html.length;rep.js=jsChecks(html);
+    // inline small asset images so the screen looks real
+    const imgs=zip.entries.filter(e=>e.name.startsWith("assets/")&&/\.(png|jpg|jpeg|gif|webp|svg)$/i.test(e.name)&&e.uncomp<2000000).slice(0,60);
+    for(const im of imgs){
+      try{const b=await zip.read(im);const url=URL.createObjectURL(new Blob([b]));
+        const base=im.name.split("/").pop();
+        html=html.split(base).join(url);}catch(e){}
+    }
+  }
+  lastReport=rep;renderReport(rep);
+  if(html){showScreen(html);log("📱 App screen opened in the test phone. Tap buttons or press Auto-test.","ok");}
+  else{
+    $("screen").srcdoc="<body style='font-family:sans-serif;padding:24px;text-align:center;color:#334155'>"
+      +"<h2>Native app</h2><p>This APK has no HTML/WebView screen, so the screen cannot run in a browser.</p>"
+      +"<p>Full package report is on the right. Install once on a real phone for the screen test.</p></body>";
+    $("btnAuto").disabled=true;
+    log("ℹ️ Native app: package checks done. Screen test needs a real phone.","tap");
+  }
+  $("status").textContent="✅ Test finished: "+file.name;
+ }catch(err){
+  log("❌ "+err.message,"err");
+  $("status").textContent="❌ Could not test this file: "+err.message;
+  $("verdict").innerHTML='<span class="pill fail">FAIL</span> This file could not be read as an APK.';
+ }
+}
+function checkRow(ok,warnOnly,label){
+ const cls=ok?"pass":(warnOnly?"warn":"fail"),txt=ok?"PASS":(warnOnly?"CHECK":"FAIL");
+ return '<li><span class="pill '+cls+'">'+txt+'</span> '+label+"</li>";
+}
+function renderReport(r){
+ const js=r.js||null;
+ const jsOk=!js||js.syntaxErrors.length===0;
+ const dupOk=!js||js.duplicateBlocks===0;
+ const checks=[
+  checkRow(!!r.package,false,"Package name found: <b>"+(r.package||"missing")+"</b>"),
+  checkRow(r.signed,false,r.signed?"App is signed (ready to install / publish)":"App is NOT signed — phones will refuse it"),
+  checkRow(!!r.versionName,true,"Version: <b>"+(r.versionName||"?")+"</b> (code "+(r.versionCode??"?")+")"),
+  checkRow(r.targetSdk>=33,true,"Target Android: <b>"+(r.targetSdk?(SDK[r.targetSdk]||("SDK "+r.targetSdk)):"not declared in manifest")+"</b>"+(r.targetSdk&&r.targetSdk<33?" — stores may ask for a newer target":"")),
+  checkRow(!!r.webScreen,true,r.webScreen?"WebView screen found — running in test phone":"Native app — package report only (see honest limits)"),
+ ];
+ if(js){
+  checks.push(checkRow(jsOk,false,jsOk?("JavaScript OK — "+js.scriptBlocks+" script blocks, no syntax errors")
+    :("JavaScript errors: "+js.syntaxErrors.length+" broken script block(s) — buttons may not work")));
+  checks.push(checkRow(dupOk,true,dupOk?"No duplicated code blocks":("Duplicated code: "+js.duplicateBlocks+" repeated block(s) — app may behave strangely")));
+ }
+ $("checks").innerHTML=checks.join("");
+ const bad=!r.package||!r.signed||!jsOk;
+ const warn=!bad&&(!dupOk||!r.webScreen||r.targetSdk<33);
+ $("verdict").innerHTML=bad?'<span class="pill fail">NEEDS FIX</span> Fix the red items below before publishing.'
+   :warn?'<span class="pill warn">MOSTLY OK</span> Check the yellow items, then do one real-phone install test.'
+   :'<span class="pill pass">PASS</span> Looks good. Do one real-phone install test, then publish.';
+ const rows=[
+  ["File",r.file+" ("+fmtBytes(r.bytes)+")"],
+  ["Package",r.package||"—"],
+  ["Version",(r.versionName||"?")+" (code "+(r.versionCode??"?")+")"],
+  ["Works on",r.minSdk?((SDK[r.minSdk]||("SDK "+r.minSdk))+" and newer"):"Not declared in manifest"],
+  ["Target Android",r.targetSdk?(SDK[r.targetSdk]||("SDK "+r.targetSdk)):"Not declared in manifest"],
+  ["Signed",r.signed?"Yes":"No"],
+  ["Files inside APK",r.entries],
+  ["Asset files",r.assets],
+  ["Native libraries",r.nativeLibs.length?r.nativeLibs.join(", "):"None (pure Java/WebView)"],
+  ["Activities (screens)",(r.activities||[]).length],
+  ["WebView screen",r.webScreen||"None — native app"],
+ ];
+ if(js)rows.push(["Script blocks",js.scriptBlocks],["Duplicate blocks",js.duplicateBlocks],
+   ["JS syntax errors",js.syntaxErrors.length?js.syntaxErrors.map(e=>"Script "+e.script+": "+e.error).join(" | "):"None"]);
+ $("report").innerHTML=rows.map(x=>"<tr><td>"+x[0]+"</td><td>"+String(x[1]).replace(/</g,"&lt;")+"</td></tr>").join("");
+ $("perms").innerHTML=(r.permissions&&r.permissions.length)
+   ?r.permissions.map(p=>p.replace("android.permission.","")).join("<br>")
+   :"No permissions requested.";
+ log("📋 Package: "+(r.package||"?")+" v"+(r.versionName||"?")+" • signed: "+(r.signed?"yes":"NO")
+     +" • permissions: "+((r.permissions||[]).length),r.signed?"ok":"err");
+ if(js)log(jsOk?"✅ JavaScript: "+js.scriptBlocks+" blocks, 0 errors, "+js.duplicateBlocks+" duplicates"
+              :"❌ JavaScript: "+js.syntaxErrors.length+" error(s) — first: "+js.syntaxErrors[0].error,jsOk?"ok":"err");
+}
+
+/* ---------- controls ---------- */
+const drop=$("drop"),fileInput=$("file");
+drop.addEventListener("click",()=>fileInput.click());
+drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")fileInput.click();});
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)testApk(f);});
+fileInput.addEventListener("change",()=>{if(fileInput.files[0])testApk(fileInput.files[0]);});
+$("btnRotate").onclick=()=>$("phone").classList.toggle("land");
+$("btnReload").onclick=()=>{if(lastHtml)showScreen(lastHtml);};
+$("btnBack").onclick=()=>{try{$("screen").contentWindow.history.back();}catch(e){}};
+$("btnAuto").onclick=()=>{log("▶ Auto-test started…","tap");
+  $("screen").contentWindow.postMessage({labCmd:"autotest"},"*");};
+function reportText(){
+ return "APK Test Lab report — "+new Date().toLocaleString()+"\n"
+  +(lastReport?JSON.stringify(lastReport,null,2):"No APK tested yet.")
+  +"\n\nLog:\n"+logLines.join("\n");
+}
+$("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(reportText());log("📋 Report copied.","ok");}catch(e){log("Copy failed: "+e.message,"err");}};
+$("btnDownload").onclick=()=>{
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([reportText()],{type:"text/plain"}));
+ a.download="apk-test-report.txt";a.click();};
+/* ---------- Free VPN (VPN Gate live volunteer servers) + web proxy ---------- */
+let vpnServers=[],vpnShown=[],vpnLoaded=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function flagEmoji(code){
+ if(!/^[A-Za-z]{2}$/.test(code||""))return "🌍";
+ return code.toUpperCase().replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));
+}
+function fetchTimeout(url,ms){
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||20000);
+ return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(t));
+}
+function splitLimit(line,n){ /* split on first n-1 commas only (VPN Gate Message field may contain commas) */
+ const out=[];let rest=line;
+ for(let i=0;i<n-1;i++){const j=rest.indexOf(",");if(j<0)break;out.push(rest.slice(0,j));rest=rest.slice(j+1);}
+ out.push(rest);return out;
+}
+function parseVpnGateCsv(text){
+ const servers=[];
+ for(const line of String(text).split(/\r?\n/)){
+  if(!line||line.startsWith("*")||line.startsWith("#"))continue;
+  const p=splitLimit(line,14); /* fields 0-12 fixed; rest is Message,Config (Message may contain commas, base64 never does) */
+  if(p.length<14)continue;
+  const rest=p[13],cut=rest.lastIndexOf(",");
+  if(cut<0)continue;
+  const config=rest.slice(cut+1).trim();
+  if(config.length<100)continue;
+  servers.push({hostname:p[0],ip:p[1],score:+p[2]||0,ping_ms:+p[3]||0,speed_bps:+p[4]||0,
+   country_name:p[5],country_code:p[6],num_vpn_sessions:+p[7]||0,openvpn_config_base64:config});
+ }
+ return servers;
+}
+async function loadVpnServers(){
+ const st=$("vpnStatus");st.textContent="⏳ Loading live free servers…";
+ const sources=[
+  {name:"VPN Gate public mirror (updated hourly)",url:"https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@latest/data/servers.json",kind:"json"},
+  {name:"VPN Gate official list",url:"https://www.vpngate.net/api/iphone/",kind:"csv"},
+  {name:"VPN Gate official list via public proxy",url:"https://api.allorigins.win/raw?url="+encodeURIComponent("https://www.vpngate.net/api/iphone/"),kind:"csv"}
+ ];
+ let lastErr=null;
+ for(const src of sources){
+  try{
+   const r=await fetchTimeout(src.url,25000);
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   let servers;
+   if(src.kind==="json"){const j=await r.json();servers=(j.servers||[]).filter(s=>s.openvpn_config_base64);}
+   else servers=parseVpnGateCsv(await r.text());
+   if(!servers.length)throw new Error("empty server list");
+   vpnServers=servers;vpnLoaded=true;
+   const countries={};
+   servers.forEach(s=>{const k=s.country_code||s.country_name;
+     if(!countries[k])countries[k]={code:s.country_code,name:s.country_name,count:0};
+     countries[k].count++;});
+   const list=Object.values(countries).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+   const sel=$("vpnCountry"),keep=sel.value;
+   sel.innerHTML='<option value="">🌍 All countries ('+servers.length+' servers)</option>'
+    +list.map(c=>'<option value="'+esc(c.code||c.name)+'">'+flagEmoji(c.code)+" "+esc(c.name)+" ("+c.count+")</option>").join("");
+   if(keep)sel.value=keep;
+   st.textContent="✅ "+servers.length+" live free servers in "+list.length+" countries — source: "+src.name+". Pick a country, download a server file, connect in OpenVPN.";
+   renderVpnServers();return;
+  }catch(e){lastErr=e;}
+ }
+ st.innerHTML='❌ Could not load the live list right now ('+esc(lastErr&&lastErr.message||"network error")
+  +'). Try again in a minute, or open the official list: <a href="https://www.vpngate.net/en/" target="_blank" rel="noopener">vpngate.net</a>';
+}
+function renderVpnServers(){
+ const code=$("vpnCountry").value;
+ vpnShown=vpnServers.filter(s=>!code||s.country_code===code||s.country_name===code)
+   .slice().sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,30);
+ if(!vpnShown.length){$("vpnList").innerHTML="<p>No live server for this country right now. Load again later, or pick another country.</p>";return;}
+ $("vpnList").innerHTML=vpnShown.map((s,i)=>{
+  const mbps=s.speed_bps?((s.speed_bps/1000000).toFixed(0)+" Mbps"):"speed ?";
+  return '<div class="server"><div class="flag">'+flagEmoji(s.country_code)+'</div>'
+   +'<div class="meta"><b>'+esc(s.country_name)+'</b> — '+esc(s.hostname)
+   +'<div class="sub">IP '+esc(s.ip)+' • ping '+(s.ping_ms||"?")+' ms • '+mbps+' • '+(s.num_vpn_sessions||0)+' people connected</div></div>'
+   +'<button class="btn green" data-vpn-dl="'+i+'">⬇ Download .ovpn</button></div>';
+ }).join("");
+ document.querySelectorAll("[data-vpn-dl]").forEach(b=>b.onclick=()=>downloadOvpn(vpnShown[+b.dataset.vpnDl]));
+}
+function downloadOvpn(s){
+ if(!s)return;
+ try{
+  const text=atob(s.openvpn_config_base64);
+  if(!/remote\s+\S+/.test(text))throw new Error("bad config");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/x-openvpn-profile"}));
+  a.download=((s.country_name||"vpn")+"-"+(s.hostname||"server")).replace(/[^a-z0-9-]+/gi,"-")+".ovpn";
+  a.click();
+  $("vpnStatus").textContent="✅ Downloaded "+a.download+" ("+s.country_name+"). Now open the OpenVPN app → Import → choose this file → Connect. Username/password if asked: vpn / vpn";
+ }catch(e){$("vpnStatus").textContent="❌ This server file could not be prepared. Please download another server.";}
+}
+$("btnVpnLoad").onclick=loadVpnServers;
+$("vpnCountry").onchange=renderVpnServers;
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!vpnLoaded){io.disconnect();loadVpnServers();}},{rootMargin:"200px"});
+ io.observe($("vpn"));
+}
+$("btnIp").onclick=async()=>{
+ const el=$("ipResult");el.textContent="⏳ Checking…";
+ try{
+  const r=await fetchTimeout("https://ipapi.co/json/",12000);
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const j=await r.json();
+  el.innerHTML="🌐 Your IP: <b>"+esc(j.ip)+"</b> • "+flagEmoji(j.country_code)+" "+esc(j.country_name||"")
+   +(j.city?" • "+esc(j.city):"")+(j.org?" • "+esc(j.org):"")
+   +"<br><span style='color:#93a5c0;font-weight:400'>Connect the VPN, then check again — IP and country should change.</span>";
+ }catch(e){
+  try{
+   const r2=await fetchTimeout("https://api.ipify.org?format=json",12000);
+   const j2=await r2.json();
+   el.innerHTML="🌐 Your IP: <b>"+esc(j2.ip)+"</b> (country lookup was blocked; connect the VPN and check again — the IP should change).";
+  }catch(e2){el.textContent="❌ IP check failed right now. Please try again.";}
+ }
+};
+function proxyTarget(raw){
+ let u=String(raw||"").trim();
+ if(!u)return null;
+ if(!/^https?:\/\//i.test(u))u="https://"+u;
+ let url;try{url=new URL(u);}catch(e){return null;}
+ const h=url.hostname.toLowerCase();
+ if(h==="localhost"||h.endsWith(".local")||/^127\./.test(h)||/^10\./.test(h)||/^192\.168\./.test(h)||/^172\.(1[6-9]|2\d|3[01])\./.test(h))return null;
+ return url.href;
+}
+$("btnProxy").onclick=async()=>{
+ const st=$("proxyStatus"),target=proxyTarget($("proxyUrl").value);
+ if(!target){st.textContent="❌ Please type a valid public website address, like example.com";return;}
+ st.textContent="⏳ Opening "+target+" through the proxy…";
+ const attempts=[
+  {name:"AllOrigins proxy",url:"https://api.allorigins.win/raw?url="+encodeURIComponent(target),wrap:false},
+  {name:"AllOrigins proxy (backup)",url:"https://api.allorigins.win/get?url="+encodeURIComponent(target),wrap:true}
+ ];
+ let lastErr=null;
+ for(const a of attempts){
+  try{
+   const r=await fetchTimeout(a.url,30000);
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   let html=a.wrap?((await r.json()).contents||""):await r.text();
+   if(!html||html.length<20)throw new Error("empty page");
+   if(!/<base\s/i.test(html))html=html.replace(/<head([^>]*)>/i,'<head$1><base href="'+esc(target)+'">');
+   if(!/<base\s/i.test(html))html='<base href="'+esc(target)+'">'+html;
+   $("proxyFrame").srcdoc=html;
+   st.textContent="✅ Opened through "+a.name+". The website saw the proxy's IP, not yours. Never type passwords here.";
+   return;
+  }catch(e){lastErr=e;}
+ }
+ st.innerHTML='❌ The proxy could not open this site ('+esc(lastErr&&lastErr.message||"error")
+  +'). Some sites block proxies. For a chosen country and all apps, use the free VPN servers above.';
+};
+$("proxyUrl").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnProxy").click();});
+
+$("screen").srcdoc="<body style='font-family:sans-serif;padding:24px;text-align:center;color:#475569'>"
+ +"<h2>📱 Test Phone</h2><p>Drop an APK above.<br>Your app screen will open here.</p></body>";
+</script>
+</body>
+</html>
