@@ -234,3 +234,17 @@ fixBtn.onclick=async()=>{try{
 }catch(err){add('error','Fix/rebuild failed: '+err.message);}};
 add('lab','v4: Upload field also accepts source index.html; then Fix source & rebuild APK.');
 </script>
+
+<script>
+// v5: exact After Life source fixes (from source inspection)
+fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(b);if(t!==s)n++;s=t;};
+ rep('🌐 Online + Offline • Coding + Civilization Rebuild','🌐 Online + Offline • Coding');
+ rep("inp.placeholder='✍️ Type here — Hi, tea, maths…'","inp.placeholder='✍️ Type here…'" );
+ rep('placeholder="Ask anything… code, math, translate, notes"','placeholder="Ask anything…'" );
+ const css='<style>/*v30 fixes*/.sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}textarea::placeholder{white-space:nowrap}</style>';
+ if(!s.includes('v30 fixes')){const t=s.replace(/<\/head>/i,css+'</head>');if(t!==s)n++;s=t;}
+ const script=FIXSCRIPT.replace('thank youin English','thank you in English');
+ const t=s.replace(/<\/body>/i,script+'</body>');if(t!==s)n++;s=t;
+ add('ok','Source fixes applied: '+n+' edit(s) — subtitle, placeholder, CSS, translation/spacing text patch, Kalam/ISRO offline answers');
+ return s;};
+</script>
