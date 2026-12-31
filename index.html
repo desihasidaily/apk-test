@@ -289,3 +289,21 @@ fixSource=function(src){const before=src;let out=_fs7(src);
  return out;};
 add('lab','v8 Hindi/spacing pattern corrected');
 </script>
+
+<script>
+// v9: inject fix script right after opening <body> so it definitely runs
+fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(b);if(t!==s)n++;s=t;};
+ rep('Online + Offline • Coding + 🪨 Civilization Rebuild','Online + Offline • Coding');
+ rep('Type here — Hi, tea, maths…','Type here…');
+ rep('Ask anything… code, math, translate, notes','Ask anything…');
+ const css='<style>.sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}textarea::placeholder{white-space:nowrap}</style>';
+ let i=s.toLowerCase().lastIndexOf('</head>');if(i>0){s=s.slice(0,i)+css+s.slice(i);n++;}
+ let script=FIXSCRIPT.replace('/thank youin English:/g','/thank\\s*you\\s*in English:/g');
+ script=script.replace('document.addEventListener("DOMContentLoaded",function(){walk(document.body)});',
+  'var _n=0;var _iv=setInterval(function(){if(document.body)walk(document.body);if(++_n>40)clearInterval(_iv)},500);');
+ const m=s.match(/<body[^>]*>/i);
+ if(m){const j=s.indexOf(m[0])+m[0].length;s=s.slice(0,j)+script+s.slice(j);n++;}else s=script+s;
+ add('ok','Source fixes applied: '+n+' edit(s) — subtitle, placeholders, CSS, Hindi/spacing patch, Kalam/ISRO answers');
+ return s;};
+add('lab','v9 source fixes ready');
+</script>
