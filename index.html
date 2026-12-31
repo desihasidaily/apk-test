@@ -126,3 +126,40 @@ $('back').onclick=()=>{if(!previewUrl){add('error','Nothing running to go back i
  $('frame').contentWindow.postMessage({labCmd:'back'},'*');};
 add('lab','Ready. Upload an APK — it is parsed locally, never sent to a server.');
 </script></body></html>
+
+<style>td:first-child{width:105px;min-width:105px}</style>
+<script>
+// v2 patch: lazy asset fetch bridge (offline library), CSP strip, skip huge files in preview
+let zipFiles={};
+const BRIDGE='<script>(function(){var orig=window.fetch?window.fetch.bind(window):null;var pend={},seq=0;'
+ +'window.addEventListener("message",function(e){var d=e.data;if(d&&d.labFetchReply&&pend[d.id]){var p=pend[d.id];delete pend[d.id];'
+ +'if(d.ok)p.res(new Response(d.buf,{status:200,headers:{"Content-Type":d.type||"text/plain"}}));else p.res(new Response("Not in APK: "+d.url,{status:404}))}});'
+ +'window.fetch=function(input,init){var u=typeof input==="string"?input:(input&&input.url)||"";'
+ +'if(!orig||/^(https?:|data:|blob:)/.test(u))return orig(input,init);'
+ +'return new Promise(function(res,rej){var id=++seq;pend[id]={res:res};parent.postMessage({labFetch:1,id:id,url:u},"*");'
+ +'setTimeout(function(){if(pend[id]){delete pend[id];res(new Response("Asset timeout: "+u,{status:504}))}},15000)});};})();<\/script>';
+window.addEventListener('message',async e=>{
+ if(!e.data||!e.data.labFetch)return;
+ let u=decodeURIComponent(String(e.data.url)).split(/[?#]/)[0].replace(/^\.?\//,'');
+ const base=entryHtml.includes('/')?entryHtml.slice(0,entryHtml.lastIndexOf('/')+1):'';
+ const cand=[u,base+u,'assets/'+u,u.replace(/^assets\//,'')];
+ let f=cand.map(c=>zipFiles[c]).find(Boolean)||Object.values(zipFiles).find(x=>x.name.endsWith('/'+u.split('/').pop()));
+ const reply=(ok,buf,type)=>$('frame').contentWindow.postMessage({labFetchReply:1,id:e.data.id,ok,buf,url:u,type},'*',buf?[buf]:[]);
+ if(!f){add('error','App requested missing asset: '+u);reply(false);return;}
+ try{const buf=await f.async('arraybuffer');add('lab','Served from APK: '+f.name+' ('+mb(buf.byteLength)+')');reply(true,buf,MIME[ext(f.name)]||'text/plain');}
+ catch(err){add('error','Asset read failed '+u+': '+err.message);reply(false);}});
+buildPreview=async function(zip,files,entry){
+ zipFiles={};files.forEach(f=>zipFiles[f.name]=f);
+ const base=entry.includes('/')?entry.slice(0,entry.lastIndexOf('/')+1):'';
+ const urls={};const inScope=files.filter(f=>(f.name.startsWith(base)||f.name.startsWith('assets/'))
+  &&!f.name.startsWith('assets/library/')&&((f._data.uncompressedSize||0)<2000000));
+ for(const f of inScope){if(!['html','htm','css','js','mjs','json'].includes(ext(f.name))){
+   const blob=await f.async('blob');urls[f.name]=URL.createObjectURL(new Blob([blob],{type:MIME[ext(f.name)]||'application/octet-stream'}));}}
+ for(const pass of[['css','js','mjs','json'],['html','htm']]){
+  for(const f of inScope){if(!pass.includes(ext(f.name)))continue;
+   let text=await f.async('string');text=rewrite(text,urls,base);
+   if(pass[0]==='html'){text=text.replace(/<meta[^>]+content-security-policy[^>]*>/gi,'');
+    text=/<head[^>]*>/i.test(text)?text.replace(/<head[^>]*>/i,m=>m+BRIDGE+INJECT):BRIDGE+INJECT+text;}
+   urls[f.name]=URL.createObjectURL(new Blob([text],{type:MIME[ext(f.name)]||'text/plain'}));}}
+ return urls[entry];};
+</script>
