@@ -163,3 +163,16 @@ buildPreview=async function(zip,files,entry){
    urls[f.name]=URL.createObjectURL(new Blob([text],{type:MIME[ext(f.name)]||'text/plain'}));}}
  return urls[entry];};
 </script>
+
+<script>
+// v3: keep auto-test inside the app — block external navigation from the phone frame
+$('frame').addEventListener('load',()=>{try{
+ const w=$('frame').contentWindow,d=w.document;if(!d||d.__labGuard)return;d.__labGuard=1;
+ w.open=u=>{add('lab','External open blocked in emulator: '+u);return null;};
+ d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');
+  if(a&&/^https?:/.test(a.href)){e.preventDefault();add('lab','External link blocked in emulator: '+a.href);}},true);
+ d.querySelectorAll('button,a').forEach(el=>{const t=(el.innerText||'');
+  if(/GOD AI|Visit .*github\.io|https?:\/\//.test(t)){el.disabled=true;el.title='External link disabled in emulator';
+   add('lab','Disabled external promo button in emulator: '+t.trim().slice(0,60));}});
+}catch(err){}});
+</script>
