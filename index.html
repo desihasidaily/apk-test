@@ -278,3 +278,14 @@ fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(
  return s;};
 add('lab','v7 source fixes ready');
 </script>
+
+<script>
+// v8: Hindi pattern matches thank-you-in with or without spaces; re-run fixer periodically
+const _fs7=fixSource;
+fixSource=function(src){const before=src;let out=_fs7(src);
+ out=out.replace('/thank you in English:/g','/thank\\s*you\\s*in English:/g');
+ out=out.replace('document.addEventListener("DOMContentLoaded",function(){walk(document.body)});',
+  'walk(document.body);var _n=0;var _iv=setInterval(function(){walk(document.body);if(++_n>20)clearInterval(_iv)},500);');
+ return out;};
+add('lab','v8 Hindi/spacing pattern corrected');
+</script>
