@@ -314,3 +314,13 @@ const _fs9=fixSource;
 fixSource=function(src){let out=_fs9(src);out=out.replace('<\\/script>','</scr'+'ipt>');return out;};
 add('lab','v10 fix-script closing tag corrected');
 </script>
+
+<script>
+// v11: text fixer must not rewrite script/style contents
+const _fs10=fixSource;
+fixSource=function(src){let out=_fs10(src);
+ out=out.replace('while(n=w.nextNode())fixNode(n);',
+  'while(n=w.nextNode()){var p=n.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))continue;fixNode(n);}');
+ return out;};
+add('lab','v11 fixer excludes script/style nodes');
+</script>
