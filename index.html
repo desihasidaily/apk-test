@@ -176,3 +176,61 @@ $('frame').addEventListener('load',()=>{try{
    add('lab','Disabled external promo button in emulator: '+t.trim().slice(0,60));}});
 }catch(err){}});
 </script>
+
+<script>
+// v4: source index.html inspect, fix and rebuild APK client-side
+let lastZip=null,srcText='',srcName='';
+const _bp=buildPreview;buildPreview=async function(zip,files,entry){lastZip=zip;return _bp(zip,files,entry);};
+$('up').accept='.apk,.zip,.html';
+const fixBtn=document.createElement('button');fixBtn.textContent='🛠 Fix source & rebuild APK';fixBtn.className='alt';
+$('back').after(fixBtn);
+function snippet(kw){const i=srcText.toLowerCase().indexOf(kw.toLowerCase());
+ if(i<0){add('lab','SRC search "'+kw+'": not found');return;}
+ add('lab','SRC "'+kw+'" @'+i+': '+srcText.slice(Math.max(0,i-90),i+170).replace(/\s+/g,' '));}
+async function handleSource(file){srcName=file.name;srcText=await file.text();
+ add('ok','Source loaded: '+file.name+' ('+mb(file.size)+', '+srcText.split('\n').length+' lines)');
+ report([['Source',file.name],['Size',mb(file.size)],['Has <title>',/<title>[^<]+<\/title>/i.test(srcText)?'yes':'NO — bug'],
+  ['Next step','Load the APK too, then Fix source & rebuild']]);
+ for(const kw of['<title','thank','Hindi','offline brain','Kalam','ISRO','Type here','Online + Offline','I am','placeholder'])snippet(kw);}
+$('up').onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(/\.html?$/i.test(f.name))handleSource(f).catch(err=>add('error',err.message));
+ else handleFile(f).catch(err=>add('error',err.message));};
+const FIXSCRIPT='<script>(function(){var fixes=[[/thank youin English:/g,"\\"thank you\\" in Hindi:"],'
+ +'[/I amAfter/g,"I am After"],[/(AI)is/g,"(AI) is"],[/(=)(\\d)/g,"$1 $2"],[/Farming:Kharif/g,"Farming: Kharif"],'
+ +'[/Water1\\.Best:/g,"Water — 1. Best:"],[/boil—/g,"boil — "],[/CivilisationCivilisation/g,"Civilisation"]];'
+ +'function fixNode(n){var t=n.nodeValue,o=t;for(var i=0;i<fixes.length;i++)t=t.replace(fixes[i][0],fixes[i][1]);'
+ +'if(/offline brain/.test(t)){var body=document.body.innerText;'
+ +'if(/APJ Abdul Kalam/.test(body)&&body.lastIndexOf("APJ Abdul Kalam")>body.lastIndexOf("ISRO"))'
+ +'t="Dr A. P. J. Abdul Kalam (1931–2015) was an Indian aerospace scientist and the 11th President of India (2002–2007). Known as the Missile Man of India, he led work on Agni and Prithvi missiles and the Pokhran-II tests, and wrote Wings of Fire.";'
+ +'else if(/ISRO/.test(body))t="ISRO is the Indian Space Research Organisation, India\\u0027s space agency, founded in 1969 and headquartered in Bengaluru. It runs PSLV and GSLV rockets and missions such as Chandrayaan (Moon), Mangalyaan (Mars) and Aditya-L1 (Sun).";}'
+ +'if(t!==o)n.nodeValue=t;}'
+ +'function walk(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);var n;while(n=w.nextNode())fixNode(n);}'
+ +'new MutationObserver(function(){walk(document.body)}).observe(document.body,{childList:true,subtree:true});'
+ +'document.addEventListener("DOMContentLoaded",function(){walk(document.body)});})();<\/script>';
+function fixSource(src){let s=src,n=0;const rep=(a,b)=>{const t=s.replace(a,b);if(t!==s)n++;s=t;};
+ if(!/<title>[^<]+<\/title>/i.test(s))rep(/<head[^>]*>/i,m=>m+'<title>After Life AI System</title>');
+ rep(/placeholder="[^"]*Type here[^"]*"/i,'placeholder="Type here…"');
+ rep(/Online \+ Offline[^<]*/,'Online + Offline • Coding • Learn');
+ const css='<style>/*v30 fixes*/header *,h1{white-space:normal!important;text-overflow:clip!important}textarea::placeholder{white-space:nowrap}</style>';
+ if(!s.includes('v30 fixes'))rep(/<\/head>/i,css+'</head>');
+ if(!s.includes('offline brain'))add('lab','Note: offline-brain text not in source; runtime answer patch still added');
+ if(!s.includes('thank you'))add('lab','Note: translation strings not literal in source; runtime text patch added');
+ rep(/<\/body>/i,FIXSCRIPT+'</body>');
+ add('ok','Source fixes applied: '+n+' edit(s) + runtime text/answer patch');return s;}
+fixBtn.onclick=async()=>{try{
+ if(!srcText){add('error','Load source index.html first (Upload APK field accepts .html).');return;}
+ if(!lastZip){add('error','Load After-Life-AI-v29.apk first, then fix & rebuild.');return;}
+ const fixed=fixSource(srcText);
+ const dl=document.createElement('a');dl.href=URL.createObjectURL(new Blob([fixed],{type:'text/html'}));
+ dl.download='index.html';dl.click();add('lab','Downloaded fixed index.html');
+ lastZip.file(entryHtml||'assets/index.html',fixed);
+ add('lab','Rebuilding APK (repacking, unsigned)…');
+ const blob=await lastZip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},
+  m=>{if(Math.round(m.percent)%25===0)add('lab','Repack '+Math.round(m.percent)+'%');});
+ const out=new File([blob],'After-Life-AI-v30-fixed-unsigned.apk');
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=out.name;a.click();
+ add('ok','Rebuilt '+out.name+' ('+mb(out.size)+') — unsigned: re-sign with your key before device install. Testing it now…');
+ await handleFile(out);
+}catch(err){add('error','Fix/rebuild failed: '+err.message);}};
+add('lab','v4: Upload field also accepts source index.html; then Fix source & rebuild APK.');
+</script>
