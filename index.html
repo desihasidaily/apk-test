@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>APK Test Lab — Free, No Login</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
 body{font-family:system-ui,sans-serif;margin:0;background:#111827;color:#f9fafb}
 header{padding:14px 18px;background:#1f2937}h1{margin:0;font-size:20px}
@@ -9,18 +10,18 @@ main{display:flex;gap:16px;padding:16px;flex-wrap:wrap}
 .panel{background:#1f2937;border-radius:12px;padding:14px;min-width:280px;flex:1}
 select,button,input{font-size:15px;padding:9px;border-radius:8px;border:0;margin:4px 0}
 button{background:#7c3aed;color:#fff;cursor:pointer}button.alt{background:#374151}
-.phone{width:360px;height:740px;border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff;margin:auto}
+.phone{width:min(360px,92vw);height:min(740px,80vh);border:10px solid #000;border-radius:36px;overflow:hidden;background:#fff;margin:auto}
 .phone iframe{width:100%;height:100%;border:0}
-.phone.land{width:740px;height:360px}
-#log{background:#000;color:#a7f3d0;font:12px monospace;height:260px;overflow:auto;padding:8px;border-radius:8px;white-space:pre-wrap}
-.err{color:#fca5a5}.ok{color:#6ee7b7}table{font-size:13px}td{padding:2px 8px 2px 0;color:#d1d5db}
+.phone.land{width:min(740px,95vw);height:min(360px,70vh)}
+#log{background:#000;color:#a7f3d0;font:12px monospace;height:260px;overflow:auto;padding:8px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.err{color:#fca5a5}.ok{color:#6ee7b7}table{font-size:13px}td{padding:2px 8px 2px 0;color:#d1d5db;vertical-align:top;word-break:break-word}
 </style></head><body>
 <header><h1>📱 APK Test Lab</h1>
-<div class="sub">Own free testing system. No login. No time limit. Runs the app's real screen in a phone frame and checks the APK package. Note: full Android OS emulator needs special hardware (KVM) this computer does not have, so native-only apps get package checks only.</div></header>
+<div class="sub">Free testing system. No login. Runs 100% client-side in your browser — your APK is never uploaded to a server. WebView/Capacitor/Cordova apps run in the phone frame; native-only apps get package checks. Full Android OS emulation needs KVM hardware.</div></header>
 <main>
 <section class="panel" style="max-width:460px">
-<label>Choose APK from workspace<br><select id="apks" style="width:100%"></select></label><br>
-<label>Or upload APK <input type="file" id="up" accept=".apk"></label><br>
+<label>APK in this browser<br><select id="apks" style="width:100%"><option value="">No APK loaded yet</option></select></label><br>
+<label>Upload APK <input type="file" id="up" accept=".apk,.zip,application/vnd.android.package-archive"></label><br>
 <button id="run">▶ Run in phone</button>
 <button id="auto" class="alt">🤖 Auto-test buttons</button>
 <button id="rot" class="alt">🔄 Rotate</button>
@@ -28,34 +29,100 @@ button{background:#7c3aed;color:#fff;cursor:pointer}button.alt{background:#37415
 <h3>Package report</h3><div id="rep">Choose an APK.</div>
 <h3>Live errors / log</h3><div id="log"></div>
 </section>
-<section class="panel"><div class="phone" id="phone"><iframe id="frame" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></div></section>
+<section class="panel"><div class="phone" id="phone"><iframe id="frame" sandbox="allow-scripts allow-same-origin allow-modals allow-forms"></iframe></div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id), log=$('log');
-function add(t,m){const d=document.createElement('div');if(t==='error')d.className='err';if(t==='ready'||t==='autotest')d.className='ok';d.textContent='['+t+'] '+m;log.appendChild(d);log.scrollTop=log.scrollHeight}
-window.addEventListener('message',e=>{if(e.data&&e.data.lab)add(e.data.type,e.data.msg)});
-async function load(){const r=await fetch('/api/apks');const a=await r.json();
- $('apks').innerHTML=a.map(x=>`<option value="${x.path}">${x.path} (${(x.bytes/1048576).toFixed(1)} MB)</option>`).join('');report()}
-async function report(){const p=$('apks').value;if(!p)return;const r=await fetch('/api/report?path='+encodeURIComponent(p));const d=await r.json();
- if(d.error){$('rep').textContent=d.error;return}
- const js=d.js||{};const errs=(js.syntaxErrors||[]).length;
- $('rep').innerHTML=`<table>
- <tr><td>Package</td><td>${d.package||'?'}</td></tr>
- <tr><td>Version</td><td>${d.versionName||'?'} (code ${d.versionCode||'?'})</td></tr>
- <tr><td>Android</td><td>min SDK ${d.minSdk||'?'} · target SDK ${d.targetSdk||'?'}</td></tr>
- <tr><td>Signed</td><td>${d.signed?'✅ yes':'❌ no'}</td></tr>
- <tr><td>Screen</td><td>${d.webScreen||'native (no WebView screen)'}</td></tr>
- <tr><td>Permissions</td><td>${(d.permissions||[]).length}</td></tr>
- <tr><td>JS blocks</td><td>${js.scriptBlocks??'-'} · duplicates ${js.duplicateBlocks??'-'}</td></tr>
- <tr><td>JS syntax</td><td>${errs?('❌ '+errs+' error(s): '+js.syntaxErrors.map(e=>'script '+e.script).join(', ')):'✅ no syntax errors'}</td></tr>
- </table>`}
-$('apks').onchange=report;
-$('run').onclick=()=>{log.innerHTML='';$('frame').src='/app?path='+encodeURIComponent($('apks').value);add('lab','Running '+$('apks').value)};
-$('auto').onclick=()=>$('frame').contentWindow.postMessage({labCmd:'autotest'},'*');
+const $=id=>document.getElementById(id),logEl=$('log');
+let loaded=false,previewUrl='',entryHtml='',apkName='';
+function add(t,m){const d=document.createElement('div');if(t==='error')d.className='err';if(t==='ready'||t==='autotest'||t==='ok')d.className='ok';d.textContent='['+t+'] '+m;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
+window.addEventListener('message',e=>{if(e.data&&e.data.lab)add(e.data.type||'lab',e.data.msg||'');});
+window.addEventListener('error',e=>add('error','Page error: '+e.message));
+const MIME={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml',ico:'image/x-icon',mp3:'audio/mpeg',mp4:'video/mp4',wav:'audio/wav',ogg:'audio/ogg',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',txt:'text/plain',xml:'text/xml'};
+const ext=p=>(p.split('.').pop()||'').toLowerCase();
+const mb=n=>(n/1048576).toFixed(1)+' MB';
+function report(rows){const t=document.createElement('table');for(const[k,v]of rows){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');a.textContent=k;b.textContent=v;tr.append(a,b);t.appendChild(tr);}$('rep').replaceChildren(t);}
+function rewrite(text,urls,base){
+ const keys=Object.keys(urls).sort((a,b)=>b.length-a.length);
+ for(const p of keys){const rel=base&&p.startsWith(base)?p.slice(base.length):p;
+  for(const v of[p,'/'+p,rel,'./'+rel,'/'+rel]){if(v.length>2&&text.includes(v))text=text.split(v).join(urls[p]);}}
+ return text;}
+const INJECT='<script>(function(){function send(t,m){try{parent.postMessage({lab:1,type:t,msg:String(m)},"*")}catch(e){}}'
+ +'window.addEventListener("error",function(e){send("error","App error: "+e.message+" @"+(e.filename||"")+" :"+(e.lineno||""))});'
+ +'window.addEventListener("unhandledrejection",function(e){send("error","App promise rejection: "+(e.reason&&e.reason.message||e.reason))});'
+ +'document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("button,a,[role=button]");if(el)send("click",(el.innerText||el.textContent||el.tagName).trim().slice(0,80))},true);'
+ +'window.addEventListener("message",function(e){var c=e.data&&e.data.labCmd;'
+ +'if(c==="back"){history.back();send("lab","Back pressed in app")}'
+ +'if(c==="autotest"){var els=[].slice.call(document.querySelectorAll("button,a,[role=button],input[type=button],input[type=submit]")).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&!el.disabled});'
+ +'send("autotest","Found "+els.length+" tappable element(s); tapping up to 20");var i=0;'
+ +'var step=function(){if(i>=Math.min(els.length,20)){send("autotest","Auto-test finished");return}var el=els[i++];'
+ +'send("autotest","Tap "+i+": "+((el.innerText||el.value||el.tagName).trim().slice(0,60)));try{el.click()}catch(err){send("error","Tap failed: "+err.message)}setTimeout(step,700)};step();}});'
+ +'send("ready","App screen loaded: "+document.title);})();<\/script>';
+async function buildPreview(zip,files,entry){
+ const base=entry.includes('/')?entry.slice(0,entry.lastIndexOf('/')+1):'';
+ const urls={};const inScope=files.filter(f=>f.name.startsWith(base)||f.name.startsWith('assets/'));
+ for(const f of inScope){if(!['html','htm','css','js','mjs','json'].includes(ext(f.name))){
+   const blob=await f.async('blob');urls[f.name]=URL.createObjectURL(new Blob([blob],{type:MIME[ext(f.name)]||'application/octet-stream'}));}}
+ for(const pass of[['css','js','mjs','json'],['html','htm']]){
+  for(const f of inScope){if(!pass.includes(ext(f.name)))continue;
+   let text=await f.async('string');text=rewrite(text,urls,base);
+   if(pass[0]==='html')text=text.includes('</body>')?text.replace('</body>',INJECT+'</body>'):text+INJECT;
+   urls[f.name]=URL.createObjectURL(new Blob([text],{type:MIME[ext(f.name)]||'text/plain'}));}}
+ return urls[entry];}
+async function handleFile(file){
+ if(!file)return;apkName=file.name;loaded=false;previewUrl='';entryHtml='';
+ if(!/\.(apk|zip)$/i.test(file.name)){add('error','Not an .apk file: '+file.name);return;}
+ add('lab','Reading '+file.name+' ('+mb(file.size)+') locally in your browser…');
+ let zip;try{zip=await JSZip.loadAsync(file);}catch(e){add('error','Invalid APK/ZIP: '+e.message);report([['APK',file.name],['Result','❌ Not a valid APK (ZIP) file']]);return;}
+ const files=Object.values(zip.files).filter(f=>!f.dir);
+ const names=new Set(files.map(f=>f.name));
+ const total=files.reduce((s,f)=>s+((f._data&&f._data.uncompressedSize)||0),0);
+ const dex=files.filter(f=>/^classes\d*\.dex$/.test(f.name));
+ const libs=files.filter(f=>f.name.startsWith('lib/')&&f.name.endsWith('.so'));
+ const abis=[...new Set(libs.map(f=>f.name.split('/')[1]))];
+ const signed=files.some(f=>/^META-INF\/.+\.(RSA|DSA|EC)$/i.test(f.name));
+ const candidates=['assets/public/index.html','assets/www/index.html','assets/index.html','index.html'];
+ entryHtml=candidates.find(c=>names.has(c))||(files.filter(f=>/\.html?$/i.test(f.name)&&f.name.startsWith('assets/')).sort((a,b)=>a.name.length-b.name.length)[0]||{}).name||'';
+ let framework='Native Android';
+ if(names.has('assets/public/index.html'))framework='Capacitor (WebView)';
+ else if(names.has('assets/www/index.html'))framework='Cordova (WebView)';
+ else if(libs.some(f=>f.name.endsWith('libflutter.so')))framework='Flutter';
+ else if(names.has('assets/index.android.bundle'))framework='React Native';
+ else if(entryHtml)framework='WebView (HTML assets)';
+ let perms=[];
+ if(names.has('AndroidManifest.xml')){try{const buf=await zip.file('AndroidManifest.xml').async('uint8array');
+  for(const enc of['utf-8','utf-16le']){const s=new TextDecoder(enc).decode(buf);
+   for(const m of s.matchAll(/android\.permission\.[A-Z_]+/g))perms.push(m[0].replace('android.permission.',''));}
+  perms=[...new Set(perms)];}catch(e){add('error','Could not read AndroidManifest.xml: '+e.message);}}
+ const largest=[...files].sort((a,b)=>((b._data.uncompressedSize||0)-(a._data.uncompressedSize||0))).slice(0,5)
+  .map(f=>f.name+' ('+mb(f._data.uncompressedSize||0)+')').join(', ');
+ report([['APK',file.name],['Size',mb(file.size)+' · uncompressed '+mb(total)],['Files',String(files.length)],
+  ['Framework',framework],['Web screen',entryHtml||'none (native-only)'],
+  ['AndroidManifest.xml',names.has('AndroidManifest.xml')?'✅ present':'❌ missing'],
+  ['DEX files',dex.length?dex.map(f=>f.name).join(', '):'none'],
+  ['Native libs',libs.length?libs.length+' ('+abis.join(', ')+')':'none'],
+  ['Signed',signed?'✅ yes':'❌ no signature file found'],
+  ['Permissions',perms.length?perms.length+': '+perms.join(', '):'none detected'],
+  ['Largest files',largest]]);
+ add('ok','Valid APK/ZIP · '+files.length+' files · '+framework);
+ add(names.has('AndroidManifest.xml')?'ok':'error','AndroidManifest.xml '+(names.has('AndroidManifest.xml')?'present':'MISSING'));
+ add(signed?'ok':'error',signed?'Signature file present':'No signature file found');
+ if(entryHtml){add('lab','Building phone preview from '+entryHtml+' …');
+  try{previewUrl=await buildPreview(zip,files,entryHtml);loaded=true;run();}
+  catch(e){add('error','Preview failed: '+e.message);}}
+ else{loaded=true;add('lab','Native-only app: package checks done; no WebView screen to run in browser.');run();}
+ const sel=$('apks');sel.replaceChildren(new Option(file.name+' ('+mb(file.size)+')',file.name));}
+function run(){
+ if(!loaded){add('error','Choose or upload an APK first.');return;}
+ if(previewUrl){$('frame').removeAttribute('srcdoc');$('frame').src=previewUrl;add('lab','Running '+apkName+' in phone ('+entryHtml+')');}
+ else{$('frame').srcdoc='<!doctype html><body style="font-family:system-ui;padding:24px"><h2>'+apkName.replace(/[<>&]/g,'')+'</h2><p>Native-only app — no WebView screen found in the APK, so it cannot render in a browser phone frame.</p><p>Package checks are shown in the Package report. Install on a real Android device/emulator (KVM) to run its native screens.</p></body>';
+  add('lab','Showing native-only notice in phone');}}
+$('up').onchange=e=>handleFile(e.target.files[0]).catch(err=>add('error',err.message));
+$('run').onclick=run;
+$('auto').onclick=()=>{if(!loaded){add('error','Load an APK before auto-test.');return;}
+ if(!previewUrl){add('error','Auto-test needs a WebView screen; this APK is native-only.');return;}
+ add('lab','Auto-test started');$('frame').contentWindow.postMessage({labCmd:'autotest'},'*');};
 $('rot').onclick=()=>$('phone').classList.toggle('land');
-$('back').onclick=()=>{try{$('frame').contentWindow.history.back()}catch(e){add('lab','Back not available')}};
-$('up').onchange=async e=>{const f=e.target.files[0];if(!f)return;
- const r=await fetch('/api/upload',{method:'POST',headers:{'X-File-Name':encodeURIComponent(f.name)},body:f});
- const d=await r.json();await load();$('apks').value=d.path;report();$('run').click()};
-load();
+$('back').onclick=()=>{if(!previewUrl){add('error','Nothing running to go back in.');return;}
+ $('frame').contentWindow.postMessage({labCmd:'back'},'*');};
+add('lab','Ready. Upload an APK — it is parsed locally, never sent to a server.');
 </script></body></html>
