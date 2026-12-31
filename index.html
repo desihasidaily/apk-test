@@ -307,3 +307,10 @@ fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(
  return s;};
 add('lab','v9 source fixes ready');
 </script>
+
+<script>
+// v10: fix script must end with a real closing tag in the rebuilt app
+const _fs9=fixSource;
+fixSource=function(src){let out=_fs9(src);out=out.replace('<\\/script>','</scr'+'ipt>');return out;};
+add('lab','v10 fix-script closing tag corrected');
+</script>
