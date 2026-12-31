@@ -263,3 +263,18 @@ fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(
  return s;};
 add('lab','v6 source fixes ready');
 </script>
+
+<script>
+// v7: insert fixes before LAST </body> (source contains </body> inside code templates)
+fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(b);if(t!==s)n++;s=t;};
+ rep('Online + Offline • Coding + 🪨 Civilization Rebuild','Online + Offline • Coding');
+ rep('Type here — Hi, tea, maths…','Type here…');
+ rep('Ask anything… code, math, translate, notes','Ask anything…');
+ const css='<style>.sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}textarea::placeholder{white-space:nowrap}</style>';
+ let i=s.toLowerCase().lastIndexOf('</head>');if(i>0){s=s.slice(0,i)+css+s.slice(i);n++;}
+ const script=FIXSCRIPT.replace('thank youin English','thank you in English');
+ i=s.toLowerCase().lastIndexOf('</body>');if(i>0){s=s.slice(0,i)+script+s.slice(i);n++;}else s+=script;
+ add('ok','Source fixes applied: '+n+' edit(s) — subtitle, placeholders, CSS, translation/spacing patch, Kalam/ISRO answers');
+ return s;};
+add('lab','v7 source fixes ready');
+</script>
