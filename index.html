@@ -248,3 +248,18 @@ fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(
  add('ok','Source fixes applied: '+n+' edit(s) — subtitle, placeholder, CSS, translation/spacing text patch, Kalam/ISRO offline answers');
  return s;};
 </script>
+
+<script>
+// v6: corrected exact After Life source fixes
+fixSource=function(src){let s=src,n=0;const rep=(a,b)=>{const t=s.split(a).join(b);if(t!==s)n++;s=t;};
+ rep('🌐 Online + Offline • Coding + Civilization Rebuild','🌐 Online + Offline • Coding');
+ rep('Type here — Hi, tea, maths…','Type here…');
+ rep('Ask anything… code, math, translate, notes','Ask anything…');
+ const css='<style>.sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}textarea::placeholder{white-space:nowrap}</style>';
+ let t=s.replace(/<\/head>/i,css+'</head>');if(t!==s)n++;s=t;
+ const script=FIXSCRIPT.replace('thank youin English','thank you in English');
+ t=s.replace(/<\/body>/i,script+'</body>');if(t!==s)n++;s=t;
+ add('ok','Source fixes applied: '+n+' edit(s) — subtitle, placeholders, CSS, translation/spacing patch, Kalam/ISRO answers');
+ return s;};
+add('lab','v6 source fixes ready');
+</script>
